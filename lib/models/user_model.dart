@@ -10,5 +10,16 @@ class User extends HiveObject {
   @HiveField(1)
   final DateTime createdAt;
 
-  User({required this.mobileNumber, required this.createdAt});
+  @HiveField(2)
+  final String name;
+
+  @HiveField(3)
+  final String pin;
+
+  User({
+    required this.mobileNumber,
+    required this.createdAt,
+    required this.name,
+    required this.pin,
+  });
 }

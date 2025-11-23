@@ -8,14 +8,14 @@ import 'models/daily_record_model.dart';
 import 'repositories/user_repository.dart';
 import 'repositories/trip_repository.dart';
 import 'blocs/auth_bloc.dart';
-import 'screens/login_screen.dart';
+import 'screens/user_list_screen.dart';
 import 'screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   await Hive.initFlutter();
-  
+
   Hive.registerAdapter(UserAdapter());
   Hive.registerAdapter(DailyRecordAdapter());
 
@@ -42,10 +42,13 @@ class MyApp extends StatelessWidget {
         ],
         child: MaterialApp(
           title: 'Daily Rent Calc',
+          debugShowCheckedModeBanner: false,
           theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: Colors.deepPurple,
+              brightness: Brightness.dark,
+            ),
             useMaterial3: true,
-            // textTheme: GoogleFonts.poppinsTextTheme(), // Removed
           ),
           home: const AuthWrapper(),
         ),
@@ -64,7 +67,7 @@ class AuthWrapper extends StatelessWidget {
         if (state is AuthAuthenticated) {
           return HomeScreen(user: state.user);
         }
-        return const LoginScreen();
+        return const UserListScreen();
       },
     );
   }

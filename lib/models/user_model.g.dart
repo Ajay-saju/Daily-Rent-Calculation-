@@ -19,17 +19,23 @@ class UserAdapter extends TypeAdapter<User> {
     return User(
       mobileNumber: fields[0] as String,
       createdAt: fields[1] as DateTime,
+      name: fields[2] as String,
+      pin: fields[3] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, User obj) {
     writer
-      ..writeByte(2)
+      ..writeByte(4)
       ..writeByte(0)
       ..write(obj.mobileNumber)
       ..writeByte(1)
-      ..write(obj.createdAt);
+      ..write(obj.createdAt)
+      ..writeByte(2)
+      ..write(obj.name)
+      ..writeByte(3)
+      ..write(obj.pin);
   }
 
   @override
